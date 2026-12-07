@@ -12,9 +12,9 @@ import { seedIfEmpty } from "./seed";
 import type { Db } from "./client";
 
 async function main() {
-  const url = process.env.DATABASE_URL;
+  const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
   if (!url) {
-    console.log("DATABASE_URL ausente: migrações ignoradas (desenvolvimento usa PGlite).");
+    console.log("DATABASE_URL/POSTGRES_URL ausente: migrações ignoradas (desenvolvimento usa PGlite).");
     return;
   }
   const client = postgres(url, { prepare: false, max: 1 });

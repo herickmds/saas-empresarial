@@ -18,9 +18,15 @@ const cache: Cache = (globalCache.__saasDb ??= {});
  * - Sem DATABASE_URL (desenvolvimento): PGlite, um Postgres embutido gravado em .data/,
  *   migrado e populado com dados de demonstração na primeira conexão.
  */
+/** URL do Postgres. A integração Neon da Vercel publica POSTGRES_URL; DATABASE_URL tem prioridade. */
+export function databaseUrl(): string | undefined {
+  return process.env.DATABASE_URL || process.env.POSTGRES_URL || undefined;
+}
+
 export function getDb(): Promise<Db> {
   if (!cache.db) {
-    const connecting = process.env.DATABASE_URL ? connectPostgres(process.env.DATABASE_URL) : connectPglite();
+    const url = databaseUrl();
+    const connecting = url ? connectPostgres(url) : connectPglite();
     // Uma falha de conexão não fica em cache: a próxima requisição tenta de novo.
     connecting.catch(() => {
       if (cache.db === connecting) cache.db = undefined;

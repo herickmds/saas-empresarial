@@ -54,7 +54,7 @@ Veja `.env.example`.
 
 | Variável | Uso |
 | --- | --- |
-| `DATABASE_URL` | Conexão PostgreSQL. Sem ela, usa o PGlite local. |
+| `DATABASE_URL` | Conexão PostgreSQL (ou `POSTGRES_URL`, criada pela integração Neon da Vercel). Sem ela, usa o PGlite local. |
 | `AUTH_SECRET` | Chave de assinatura dos tokens de sessão (obrigatória em produção, 32+ caracteres). |
 | `CRON_SECRET` | Protege `/api/cron/reset`, que restaura os dados de demonstração diariamente. |
 | `NEXT_PUBLIC_APP_URL` | URL pública, usada nos exemplos da documentação da API. |
